@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sai Aarthi ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffe6f0,#fff5e6);
+    overflow:hidden;
+    text-align:center;
+}
+
+.page{
+    display:none;
+    position:absolute;
+    width:100%;
+    height:100vh;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.active{display:block;}
+
+h1{color:#ff4d88;}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff80aa;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:1px solid #ffb3c6;
+    text-align:center;
+}
+
+#countdown{font-size:28px;margin-top:20px;color:#444}
+
+/* Fade slideshow */
+.slide{
+    display:none;
+    animation:fade 1.5s;
+}
+@keyframes fade{
+    from{opacity:.4}
+    to{opacity:1}
+}
+.slide img{
+    width:80%;
+    max-width:350px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Heart rain */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:#ff99cc;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+/* Stickers */
+.sticker{
+    position:fixed;
+    font-size:45px;
+    animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+    100%{transform:translateY(0)}
+}
+
+/* Running No */
+#noBtn{position:relative;}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="kanna.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Stickers -->
+<div class="sticker" style="top:10%;left:5%;">🐰</div>
+<div class="sticker" style="bottom:10%;right:5%;">🦆</div>
+
+<!-- PAGE 1 COUNTDOWN -->
+<div class="page active" id="page1">
+<h1>Her Special Day Is Coming 💖</h1>
+<div id="countdown"></div>
+<button onclick="startSite()">Start Surprise 💕</button>
+</div>
+
+<!-- PAGE 2 PASSWORD -->
+<div class="page" id="page2">
+<h1>Only Sai Aarthi Can Enter 💗</h1>
+<p>Hint: 🦆 but Tamil 😏</p>
+<input type="password" id="pass" placeholder="Enter Password">
+<br>
+<button onclick="checkPass()">Enter 💖</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<!-- PAGE 3 LETTER -->
+<div class="page" id="page3">
+<h1>For You My Girl 🐰💞</h1>
+<p id="typeText" style="max-width:700px;margin:auto;line-height:1.6;"></p>
+<button onclick="nextPage('page4')">Click to Continue 💖</button>
+</div>
+
+<!-- PAGE 4 FUN QUESTIONS -->
+<div class="page" id="page4">
+<h1>Important Questions 😌💖</h1>
+<p>Do you like this surprise?</p>
+<button>Yes 💕</button>
+<button>Hell Yeah 😎</button>
+<br><br>
+<p>Are you happy baby?</p>
+<button>Very Happy 🥰</button>
+<button>Happiest Girl 💖</button>
+<br>
+<button onclick="nextPage('page5')">Next 💞</button>
+</div>
+
+<!-- PAGE 5 SLIDESHOW -->
+<div class="page" id="page5">
+<h1>Our Beautiful Memories 💕</h1>
+
+<div class="slide"><img src="img1.jpg"></div>
+<div class="slide"><img src="img2.jpg"></div>
+<div class="slide"><img src="img3.jpg"></div>
+<div class="slide"><img src="img4.jpg"></div>
+<div class="slide"><img src="img5.jpg"></div>
+<div class="slide"><img src="img6.jpg"></div>
+
+<button onclick="nextPage('page6')">Next 💗</button>
+</div>
+
+<!-- PAGE 6 FINAL QUESTION -->
+<div class="page" id="page6">
+<h1>Will you be with me forever? 💖</h1>
+<button onclick="finalYes()">Yes 💕</button>
+<button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<!-- PAGE 7 FINAL -->
+<div class="page" id="page7">
+<h1>HAPPY BIRTHDAY MY GIRL 🎂💖</h1>
+<p style="max-width:700px;margin:auto;line-height:1.6;">
+November 10, 2022 – The day I met my angel 💫<br><br>
+October 3, 2025 – The day it became US ❤️<br><br>
+Four years of waiting… and it was worth it.<br><br>
+I will never leave you.<br>
+Let’s face everything together.<br>
+I love you forever 🐰🦆💞
+</p>
+</div>
+
+<script>
+
+/* Navigation */
+function nextPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* Start + Music */
+function startSite(){
+document.getElementById("bgMusic").play();
+nextPage('page2');
+}
+
+/* Password */
+function checkPass(){
+if(document.getElementById('pass').value==="vaathukutty"){
+nextPage('page3');
+startTyping();
+}else{
+document.getElementById('error').innerText="Wrong password kutty 😜";
+}
+}
+
+/* Typing */
+let text=`When I first saw you on November 10, 2022, time stopped for me. 
+Four years I waited for you. 
+And when you chose me, it became US. 
+I will never leave you. 
+Let’s face everything together my rabbit 🐰 my duck 🦆 
+Happy Birthday my girl 💖`;
+
+let i=0;
+function startTyping(){
+let speed=40;
+function type(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,speed);
+}}
+type();
+}
+
+/* Slideshow */
+let slideIndex=0;
+setInterval(function(){
+let slides=document.getElementsByClassName("slide");
+for(let i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+slideIndex++;
+if(slideIndex>slides.length){slideIndex=1;}
+slides[slideIndex-1].style.display="block";
+},2500);
+
+/* Move No */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+/* YES effect */
+function finalYes(){
+nextPage('page7');
+document.body.style.background="linear-gradient(135deg,#ffb6c1,#fff)";
+}
+
+/* Countdown */
+let target=new Date("March 16, 2026 00:00:00").getTime();
+let x=setInterval(function(){
+let now=new Date().getTime();
+let distance=target-now;
+if(distance<0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML="It's Her Day 🎂💖";
+return;
+}
+let days=Math.floor(distance/(1000*60*60*24));
+let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds=Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=
+days+"d "+hours+"h "+minutes+"m "+seconds+"s ";
+},1000);
+
+/* Heart rain */
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},400);
+
+</script>
+</body>
+</html>
